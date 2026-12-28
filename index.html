@@ -28,7 +28,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <header><h1>הבית הבריא</h1><p id="date"></p></header><main>
 <div class="tabs" role="tablist"><button role="tab" data-t="day" aria-selected="true">היום שלי</button><button role="tab" data-t="plan" aria-selected="false">לוז</button><button role="tab" data-t="shop" aria-selected="false">קניות</button><button role="tab" data-t="food" aria-selected="false">מתכונים</button><button role="tab" data-t="meet" aria-selected="false">פגישות</button></div>
 
-<div id="day"><section class="card"><h2>מה עשיתי היום</h2><div id="habits"></div><div class="bar"><i id="pbar" style="width:0"></i></div>
+<div id="day"><section class="card"><h2>מה עשיתי היום</h2><p class="mute" id="status" role="status"></p><div id="habits"></div><div class="bar"><i id="pbar" style="width:0"></i></div>
 <div class="wait"><p><b>המלצות שמחכות לתשובת הרופא</b> (לא לסימון):</p><ul><li>לאכול רק כשיש רעב פיזי אמיתי</li><li>לסיים ארוחת ערב 4 שעות לפני השינה</li><li>שקילה פעם בשבוע באותה שעה, ומדידת היקפים לפני שמתחילים</li></ul></div>
 <p class="mute">כל אחד רואה רק את שלו. ביום חדש הרשימה מתחילה מחדש, והימים הקודמים נשמרים.</p>
 <h2>ההתקדמות שלי</h2><div id="chart"></div><p class="mute" id="sum"></p>
@@ -73,8 +73,9 @@ try{localStorage.setItem('home-test','1');localStorage.removeItem('home-test')}c
 try{S=JSON.parse(localStorage.getItem('home-v1'))||{}}catch(e){}
 S.hist=S.hist||{};if(S.week!==week){S.week=week;S.p={};S.s={}}
 S.p=S.p||{};S.s=S.s||{};S.b=S.b||{};S.fav=S.fav||{};S.h=S.hist[today]=S.hist[today]||{};
-const save=()=>{S.hist[today]=S.h;try{localStorage.setItem('home-v1',JSON.stringify(S))}catch(e){ok=false}note()};
-const note=()=>{$('save').textContent=ok?'':'שימו לב: הסימונים לא נשמרים בדפדפן הזה.'};
+const save=()=>{S.hist[today]=S.h;S.t=Date.now();try{const v=JSON.stringify(S);localStorage.setItem('home-v1',v);ok=localStorage.getItem('home-v1')===v}catch(e){ok=false}note()};
+const note=()=>{$('save').textContent=$('status').textContent=!ok?'⚠️ השמירה לא עובדת בדפדפן הזה. פתחו את הקישור ב-Safari או ב-Chrome, לא בגלישה פרטית.':S.t?'✓ נשמר בטלפון הזה: '+new Date(S.t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'עוד לא נשמר כאן כלום.'};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 function row(box,text,group,id,after){const l=el('label'),c=el('input'),s=el('span',text);c.type='checkbox';c.checked=!!S[group][id||text];c.onchange=()=>{S[group][id||text]=c.checked;save();after&&after()};l.append(c,s);box.append(l)}
 const count=o=>HABITS.filter(h=>o&&o[h]).length;
 function progress(){const box=$('chart');box.textContent='';let days=0,sum=0;
