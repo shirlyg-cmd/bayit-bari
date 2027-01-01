@@ -133,8 +133,8 @@ return[...m.values()].map(e=>{const done=e.ids.every(id=>S.done[id]);return{...e
 const recipeList=s=>s.rec.map(({r,items})=>{const l=items.filter(inList).map(i=>({n:i.n,ids:[i.id],done:!!S.done[i.id],t:label(i.n,{[i.u]:i.v})}));return{r,l}}).filter(x=>x.l.length);
 const activeLine=e=>itemLine(e.t,e.why,button('הסר מהרשימה','הסר מהרשימה: '+e.n,()=>act(()=>e.ids.forEach(id=>S.done[id]=true)),'lb rm'));
 const doneLine=e=>button(e.t,'להחזיר לרשימה: '+e.n,()=>act(()=>e.ids.forEach(id=>delete S.done[id])),'done');
-const CATS=[['all','הכל'],['side','תוספות'],['meat','בשר'],['salad','סלטים']];
-const inCat=(r,c)=>c==='all'||(c==='meat'?['goulash','balls'].includes(r.id):c==='salad'?['salad'].includes(r.id):['mash','rice','zoo','roast','cab','br','cn','pk','gbeans','zchips','csteak','egg','cgrat','mush','crfry','broc'].includes(r.id));
+const CATS=[['all','הכל'],['meat','בשר'],['fish','דגים'],['light','ארוחות קלילות'],['side','תוספות'],['salad','סלטים']];
+const inCat=(r,c)=>c==='all'||(c==='fish'?['tl','ts','tb'].includes(r.id):c==='light'?['toast','sand','eggs','shak','hal','yog','pie','patty','atoast','pizza'].includes(r.id):c==='meat'?['goulash','balls'].includes(r.id):c==='salad'?['salad'].includes(r.id):['mash','rice','zoo','roast','cab','br','cn','pk','gbeans','zchips','csteak','egg','cgrat','mush','crfry','broc'].includes(r.id));
 const catBar=(cur,set)=>{const w=el('div',null,'chips');CATS.forEach(([c,name])=>{const b=button(name,'סינון: '+name,()=>set(c),'chip');b.setAttribute('aria-pressed',c===cur);w.append(b)});return w};
 let shopTab='gen',shopCat='all';
 function migrate(){if(!S.migrate)return;delete S.migrate;const s=sources();[...s.week,...s.fix,...s.rec.flatMap(x=>x.items)].forEach(i=>{if(S.got[i.n]&&inList(i))removeItem(i)});S.free=S.free.filter(n=>!S.got['f|'+n]);save()}
