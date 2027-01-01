@@ -18,7 +18,7 @@ input:checked+span{text-decoration:line-through;color:var(--mute)}
 .bar{height:10px;background:var(--mint);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--pine)}
 ol,ul{padding-inline-start:22px;margin:6px 0}li{margin:4px 0}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}th{background:var(--mint)}.d{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.d.now{background:var(--mint)}.d p{margin:2px 0}a{color:inherit}
-.more{grid-column:1/-1}.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}.rc summary{list-style:none;cursor:pointer}.rc summary::-webkit-details-marker{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:14px}.grid .rc{margin:0}.rc[open]{grid-column:1/-1}.rc:not([open]) summary{aspect-ratio:1;display:flex;flex-direction:column}.rc svg,.rc img{display:block;width:100%;height:160px;object-fit:cover}.rc:not([open]) svg,.rc:not([open]) img{flex:1;min-height:0;height:auto}.rt{display:flex;flex-direction:column;padding:8px 10px;line-height:1.3}.rt b{font-size:15px}.rt .mute{font-size:12px}.rb{padding:0 16px 14px;border-top:1px solid var(--line)}
+.rc .pg{width:100%;border-radius:10px;margin-top:10px}.more{grid-column:1/-1}.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}.rc summary{list-style:none;cursor:pointer}.rc summary::-webkit-details-marker{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:14px}.grid .rc{margin:0}.rc[open]{grid-column:1/-1}.rc:not([open]) summary{aspect-ratio:1;display:flex;flex-direction:column}.rc svg,.rc img{display:block;width:100%;height:160px;object-fit:cover}.rc:not([open]) svg,.rc:not([open]) img{flex:1;min-height:0;height:auto}.rt{display:flex;flex-direction:column;padding:8px 10px;line-height:1.3}.rt b{font-size:15px}.rt .mute{font-size:12px}.rb{padding:0 16px 14px;border-top:1px solid var(--line)}
 #chart{display:flex;gap:3px;align-items:flex-end;margin-top:6px}#chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100px;border-bottom:1px solid var(--line)}#chart i{width:100%;background:var(--pine);border-radius:4px 4px 0 0}#chart small{font-size:11px;color:var(--mute)}
 .mute{color:var(--mute);font-size:14px}
 .btn{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--mint);color:var(--ink);font:700 15px Arial;padding:0 16px;cursor:pointer;margin-top:12px}
@@ -129,7 +129,7 @@ const isOn=i=>inList(i)&&!S.done[i.id];
 const add1=i=>{if(!inList(i))addItem(i);delete S.done[i.id]};
 const itemLine=(text,why,btn)=>{const d=el('div',null,'line'),tx=el('span');tx.append(el('b',text));if(why)tx.append(el('small',why));d.append(tx,btn);return d};
 const CATS=[['all','הכל'],['meat','בשר'],['fish','דגים'],['light','ארוחות קלילות'],['side','תוספות'],['salad','סלטים'],['low','פחות כדאי']];
-const inCat=(r,c)=>c==='all'||(c==='low'?r.fit<=3:c==='fish'?['tl','ts','tb'].includes(r.id):c==='light'?['toast','sand','eggs','shak','hal','yog','pie','patty','atoast','pizza'].includes(r.id):c==='meat'?['goulash','balls','chk'].includes(r.id):c==='salad'?['salad'].includes(r.id):['mash','rice','zoo','roast','cab','br','cn','pk','gbeans','zchips','csteak','egg','cgrat','mush','crfry','broc'].includes(r.id));
+const inCat=(r,c)=>c==='all'||(c==='low'?r.fit<=3:r.cats?r.cats.includes(c):c==='fish'?['tl','ts','tb'].includes(r.id):c==='light'?['toast','sand','eggs','shak','hal','yog','pie','patty','atoast','pizza'].includes(r.id):c==='meat'?['goulash','balls','chk'].includes(r.id):c==='salad'?['salad'].includes(r.id):['mash','rice','zoo','roast','cab','br','cn','pk','gbeans','zchips','csteak','egg','cgrat','mush','crfry','broc'].includes(r.id));
 const catBar=(cur,set)=>{const w=el('div',null,'chips');CATS.forEach(([c,name])=>{const b=button(name,'סינון: '+name,()=>set(c),'chip');b.setAttribute('aria-pressed',c===cur);w.append(b)});return w};
 const allItems=s=>[...s.week,...s.fix,...s.rec.flatMap(x=>x.items),...s.pan];
 function myList(s){const m=new Map(),get=n=>m.get(n)||m.set(n,{n,ids:[],act:{},all:{}}).get(n);
@@ -182,7 +182,7 @@ function addView(s){const box=$('shopRec');box.textContent='';const q=$('freeIn'
 $('tabRec').setAttribute('aria-pressed',addTab==='rec');$('tabFix').setAttribute('aria-pressed',addTab==='fix');
 if(q){const seen=new Set();[...s.fix,...s.pan,...s.week,...s.rec.flatMap(x=>x.items)].filter(i=>i.n.includes(q)&&!seen.has(i.n)&&seen.add(i.n)).slice(0,8).forEach(i=>box.append(pickRow(i.n,S.free.includes(i.n),'הוסף: '+i.n,()=>addName(i.n),meta(i.n,''))));
 if(!seen.has(q))box.append(pickRow(q,S.free.includes(q),'הוסף: '+q,()=>addName(q),meta(q,'פריט חדש')));return}
-if(addTab==='rec'){CATS.filter(c=>c[0]!=='all'&&c[0]!=='low').forEach(([c,name])=>{const l=s.rec.filter(x=>inCat(x.r,c));if(!l.length)return;section(box,'cat:'+c,name,l.length+(l.length===1?' מתכון':' מתכונים'),b=>l.forEach(({r,items})=>group(b,'g:'+r.id,r.t,items,()=>r.fit<4?'פחות כדאי':'')))})}
+if(addTab==='rec'){CATS.filter(c=>c[0]!=='all'&&c[0]!=='low').forEach(([c,name])=>{const l=s.rec.filter(x=>inCat(x.r,c)&&(!x.r.cats||x.r.fit>=4||x.items.some(isOn)));if(!l.length)return;section(box,'cat:'+c,name,l.length+(l.length===1?' מתכון':' מתכונים'),b=>l.forEach(({r,items})=>group(b,'g:'+r.id,r.t,items,()=>r.fit<4?'פחות כדאי':'')))})}
 else{if(S.recent.length){section(box,'cat:recent','לאחרונה',S.recent.length+' מוצרים',b=>S.recent.forEach(n=>{const on=S.free.includes(n);b.append(pickRow(n,on,(on?'הסר: ':'הוסף: ')+n,()=>on?act(()=>{S.free=S.free.filter(x=>x!==n);delete S.done['m|'+n]}):addName(n),meta(n,'שלי')))}))}
 [...FIXED.map(([t],g)=>[noDay(t).replace('כל שבוע: ',''),s.fix.filter(i=>i.id.startsWith('f|'+t+'|'))]),...BASE.map(([g,l])=>[g.replace('במזווה','מזווה'),s.pan.filter(i=>l.includes(i.n))])].forEach(([name,items],k)=>group(box,'g:f'+k,name,items,()=>''))}}
 $('tabRec').onclick=()=>{addTab='rec';addView(sources())};$('tabFix').onclick=()=>{addTab='fix';addView(sources())};
@@ -193,27 +193,27 @@ PICKS.forEach(([day,,cats])=>{cats.forEach(([,cat])=>{const l=pick(day,cat);l.fo
 return groups}
 function shop(){shopRec()}
 const openSet=new Set();
-const BUILD='1.1.2027 22:12';$('ver').textContent='גרסה: '+BUILD;
+const BUILD='1.1.2027 22:20';$('ver').textContent='גרסה: '+BUILD;
 const freshen=async()=>{if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname,{cache:'no-store'})).text(),m=/const BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||sessionStorage.getItem('upd')===m[1])return;sessionStorage.setItem('upd',m[1]);await fetch(location.pathname,{cache:'reload'});location.reload()}catch(e){}};
 freshen();addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
 let foodCat='all';
-const foodSrc=new Set(),srcKind=r=>r.who==='הצעה שלנו'?'other':'tali';
-let foodMax=40;
-const srcBar=()=>{const w=el('div',null,'srcs');w.setAttribute('role','group');w.setAttribute('aria-label','סינון לפי מקור');[['all','הכל'],['tali','מטלי'],['other','אחר']].forEach(([k,name])=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=k==='all'?!foodSrc.size:foodSrc.has(k);c.onchange=()=>{if(k==='all')foodSrc.clear();else if(c.checked)foodSrc.add(k);else foodSrc.delete(k);recipes()};l.append(c,el('b',name));w.append(l)});return w};
+const foodSrc=new Set(),srcKind=r=>String(r.id).startsWith('p-')?'bought':r.who==='הצעה שלנו'?'other':'tali';
+let bought=false,foodMax=40;
+const srcBar=()=>{const w=el('div',null,'srcs');w.setAttribute('role','group');w.setAttribute('aria-label','סינון לפי מקור');[['all','הכל'],['tali','מטלי'],['bought','שקניתי'],['other','אחר']].filter(x=>x[0]!=='bought'||bought).forEach(([k,name])=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=k==='all'?!foodSrc.size:foodSrc.has(k);c.onchange=()=>{if(k==='all')foodSrc.clear();else if(c.checked)foodSrc.add(k);else foodSrc.delete(k);recipes()};l.append(c,el('b',name));w.append(l)});return w};
 function recipes(){const box=$('recipes');box.textContent='';$('foodCats').textContent='';$('foodCats').append(catBar(foodCat,c=>{foodCat=c;foodMax=40;recipes()}),srcBar());
 const shown=RECIPES.filter(r=>inCat(r,foodCat)&&(!foodSrc.size||foodSrc.has(srcKind(r))));
 if(!shown.length)box.append(el('p','אין מתכונים כאלה בקטגוריה הזו.','mute empty'));const all=sources().rec,byId=new Map(all.map(x=>[x.r.id,x]));
 shown.sort((a,b)=>!!S.fav[b.id]-!!S.fav[a.id]);shown.slice(0,foodMax).forEach(r=>{const det=el('details',null,'rc'),sm=el('summary');det.open=openSet.has(r.id);det.ontoggle=()=>{det.open?openSet.add(r.id):openSet.delete(r.id);det.open&&fill()};
 if(r.art.startsWith('<svg'))sm.innerHTML=r.art;else sm.append(el('div',r.art,'art'));
-const rt=el('span',null,'rt');rt.append(el('b',r.t),el('span',tagOf(r),'tag'),el('span',r.a?'עבודה '+r.a+' · אש/תנור '+r.h:'','mute'));sm.append(rt);
+const rt=el('span',null,'rt');rt.append(el('b',r.t),el('span',tagOf(r),'tag'),el('span',r.a?'עבודה '+r.a+' · אש/תנור '+r.h:r.meta||'','mute'));sm.append(rt);
 const heart=el('button',S.fav[r.id]?'♥':'♡','heart');heart.type='button';heart.setAttribute('aria-label','מועדף: '+r.t);heart.setAttribute('aria-pressed',!!S.fav[r.id]);heart.onclick=()=>{S.fav[r.id]=!S.fav[r.id];save();recipes()};
 const mine=()=>sources().rec.find(x=>x.r.id===r.id).items,first=byId.get(r.id).items,inShop=first.length>0&&first.every(isOn),toShop=button(inShop?'✓ ברשימה · הסר':'+ לרשימת הקניות',(inShop?'הסר מרשימת הקניות: ':'הוסף לרשימת הקניות: ')+r.t,()=>{const items=mine();if(inShop){removeAll(items);items.forEach(i=>delete S.done[i.id])}else{addAll(items);items.forEach(i=>delete S.done[i.id])}save();shopRec();recipes()},inShop?'toshop on':'toshop');
-const rb=el('div',null,'rb');let filled=false;const fill=()=>{if(filled)return;filled=true;const u=el('ul'),o=el('ol');r.i.forEach(x=>u.append(el('li',x)));r.s.forEach(x=>o.append(el('li',x)));rb.append(el('h3','מצרכים'),u,el('h3','אופן ההכנה'),o);
+const rb=el('div',null,'rb');let filled=false;const fill=()=>{if(filled)return;filled=true;const u=el('ul'),o=el('ol');r.i.forEach(x=>u.append(el('li',x)));r.s.forEach(x=>o.append(el('li',x)));if(r.img){const pages=el('div');rb.append(pages);loadPages(r,pages)}else rb.append(el('h3','מצרכים'),u,el('h3','אופן ההכנה'),o);if(r.tip)rb.append(el('p','טיפ: '+r.tip));
 if(r.l){const a=el('a',r.l[1]);a.href=r.l[0];a.target='_blank';a.rel='noopener';rb.append(a)}rb.append(el('p','התאמה להמלצות: '+r.fit+' מתוך 5. '+r.why,'why'),el('p','מקור: '+r.src,'mute'),...(r.srv?[el('p','מתאים ל: '+r.srv,'mute')]:[]),el('h3','התוספות שלי'));
 const xl=el('ul'),add=el('div',null,'addx'),inp=el('input'),btn=el('button','הוספה','btn');inp.type='text';inp.placeholder='רכיב להוספה';inp.setAttribute('aria-label','רכיב להוספה ל'+r.t);btn.type='button';
 const draw=()=>{xl.textContent='';(S.x[r.id]||[]).forEach((v,k)=>{const li=el('li',v+' '),del=el('button','✕','del');del.type='button';del.setAttribute('aria-label','מחיקת '+v);del.onclick=()=>{S.x[r.id].splice(k,1);save();draw();shopRec()};li.append(del);xl.append(li)})};
 const go=()=>{const v=inp.value.trim();if(!v)return;(S.x[r.id]=S.x[r.id]||[]).push(v);inp.value='';save();draw();shopRec()};btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};add.append(inp,btn);draw();rb.append(xl,add,el('p','נשמר רק במכשיר הזה.','mute'))};if(det.open)fill();
-det.append(sm,rb);const card=el('div',null,'card-r');card.append(det,heart);card.append(toShop);box.append(card)});
+det.append(sm,rb);const card=el('div',null,'card-r');card.append(det,heart);if(!r.img)card.append(toShop);box.append(card)});
 if(shown.length>foodMax)box.append(button('עוד מתכונים ('+(shown.length-foodMax)+')','להציג עוד מתכונים',()=>{foodMax+=40;recipes()},'btn more'))}
 function weight(){const w=S.w||{};$('wtGoal').value=w.goal||'';const l=$('wtList');l.textContent='';Object.entries(w.log||{}).slice(-8).reverse().forEach(([k,v])=>l.append(el('li',k.split('-').reverse().join('.')+': '+v+' ק"ג')))}
 $('wtToggle').onclick=()=>{const o=$('wtBox').hidden;$('wtBox').hidden=!o;$('wtToggle').setAttribute('aria-expanded',o)};
@@ -224,6 +224,19 @@ $('restore').onclick=()=>{const t=$('bk');if(t.hidden||!t.value.trim()){t.hidden
 const tabs=[...document.querySelectorAll('[data-t]')];
 tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.t).hidden=x!==b}));
 render();
-try{localStorage.removeItem('home-k')}catch(e){}
+loadBought();
+let boughtKey;
+async function unlock(url,key){const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw new Error(url+' '+res.status);const buf=await res.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))}
+async function loadPages(r,box){box.textContent='טוען...';try{const list=JSON.parse(new TextDecoder().decode(await unlock(r.img,boughtKey)));box.textContent='';list.forEach(src=>{const im=el('img',null,'pg');im.src=src;im.alt=r.t;box.append(im)})}catch(e){box.textContent='לא נטען. כדאי לבדוק את החיבור ולפתוח שוב.'}}
+async function loadBought(){if(bought)return;
+const fromLink=(/[#&]k=([\w-]{43})/.exec(location.hash)||[])[1];let saved=null;try{saved=localStorage.getItem('home-k')}catch(e){}
+for(const k of [fromLink,saved]){if(!k)continue;try{
+const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const list=JSON.parse(await new Response(new Blob([await unlock('recipes.bin',key)]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+if(bought)return;
+try{localStorage.setItem('home-k',k)}catch(e){}
+boughtKey=key;bought=true;RECIPES.push(...list.sort((a,b)=>b.fit-a.fit));recipes();shopRec();return;
+}catch(e){console.warn('recipes',e)}}}
+addEventListener('hashchange',loadBought);
 }
 </script></body></html>
