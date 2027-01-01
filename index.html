@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 .btn{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--mint);color:var(--ink);font:700 15px Arial;padding:0 16px;cursor:pointer;margin-top:12px}
 .wrapx{overflow-x:auto}.cal{table-layout:fixed;width:760px}.cal td,.cal th{font-size:13px;line-height:1.35}.cal th:first-child,.cal td:first-child{position:sticky;right:0;background:var(--card);width:66px;font-weight:700}.cal .now{background:var(--mint)}.cal label{padding:2px 0;gap:6px;min-height:0;align-items:flex-start}.cal input{width:18px;height:18px}
 .rc{position:relative}.art{display:flex;align-items:center;justify-content:center;font-size:56px;background:var(--mint);height:160px}.rc:not([open]) .art{flex:1;height:auto;min-height:0}.heart{position:absolute;z-index:1;top:6px;left:6px;width:44px;height:44px;border:0;border-radius:99px;background:var(--card);color:#d6336c;font-size:24px;cursor:pointer}
-.card-r{position:relative}.card-r:has(.rc[open]){grid-column:1/-1}#pick table{margin-bottom:6px}#pick input:checked+span{text-decoration:none;color:var(--ink);font-weight:700}#pick th{width:62px}#pick label{padding:4px 0;min-height:36px}#pick input{width:22px;height:22px;flex:none;accent-color:var(--pine)}.sg>summary,.sr>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;border-bottom:1px solid var(--line)}.sg>summary::before,.sr>summary::before{content:"+";width:14px}.sg[open]>summary::before,.sr[open]>summary::before{content:"-"}.sr{margin-inline-start:12px}.sr>summary{font-weight:400}.tag{align-self:flex-start;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 8px;background:var(--bg);color:var(--ink)}.line{display:flex;align-items:center;justify-content:space-between}.wa{display:block;text-align:center;text-decoration:none;margin-block:10px}.addx{display:flex;gap:8px}.addx input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px}.addx .btn{margin:0}.del{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:36px;cursor:pointer}.tabs button{font-size:14px}.wait{border:1px dashed var(--mute);border-radius:12px;padding:4px 12px;margin-top:14px}
+.card-r{position:relative}.card-r:has(.rc[open]){grid-column:1/-1}#pick table{margin-bottom:6px}#pick input:checked+span{text-decoration:none;color:var(--ink);font-weight:700}#pick th{width:62px}#pick label{padding:4px 0;min-height:36px}#pick input{width:22px;height:22px;flex:none;accent-color:var(--pine)}.sg>summary,.sr>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;border-bottom:1px solid var(--line)}.sg>summary::before,.sr>summary::before{content:"+";width:14px}.sg[open]>summary::before,.sr[open]>summary::before{content:"-"}.sr{margin-inline-start:12px}.sr>summary{font-weight:400}.tag{align-self:flex-start;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 8px;background:var(--bg);color:var(--ink)}.line small{display:block;font-size:12px;color:var(--mute);line-height:1.35}.line b{font-weight:400}.line{display:flex;align-items:center;justify-content:space-between}.wa{display:block;text-align:center;text-decoration:none;margin-block:10px}.addx{display:flex;gap:8px}.addx input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px}.addx .btn{margin:0}.del{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:36px;cursor:pointer}.tabs button{font-size:14px}.wait{border:1px dashed var(--mute);border-radius:12px;padding:4px 12px;margin-top:14px}
 @media (min-width:900px){main{max-width:1120px;padding-inline:24px}.tabs{max-width:640px;margin-inline:auto}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card-r:has(.rc[open]),.rc[open]{grid-column:span 2}
 #day:not([hidden]),#shop:not([hidden]),#meet:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
 #pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;align-items:start}.cal{width:100%}}
@@ -43,10 +43,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="plan" hidden><section class="card"><h2>תכנון בישול שבועי</h2><p class="mute">בוחרים אחד מכל שורה. הלוז והקניות בטלפון הזה מתעדכנים לפי הבחירה. בלי אורז רגיל ופחמימות דומות.</p><div id="pick"></div><p><b>בוקר, כל יום:</b> כריך עם חביתה או ביצה קשה, טחינה או גבינת שמנת, וירקות.</p><p><b>ערב קל:</b> פשטידת ירקות בלי קמח, טוסט טונה, או יוגורט 7% עם אגוזים ותותים.</p><p><b>לא נכנס:</b> אורז, פסטה, כוסמת, תירס.</p></section><section class="card"><h2>השבוע</h2><p><b>מבשלים שלוש פעמים:</b> שני (לשני ושלישי), רביעי (לרביעי וחמישי), שישי (לשישי, שבת וראשון).</p><p class="mute">הכמויות ל-5 סועדים והן הערכה. מקררים תוך שעתיים מהבישול, ומחממים רק את מה שאוכלים. את הסלט חותכים טרי.</p><p class="mute">גוללים לצדדים. ההכנות מסומנות בתוך היום, ומתאפסות ביום ראשון.</p><div class="wrapx"><table class="cal" id="cal"></table></div></section>
 <section class="card"><h2>יום לדוגמה</h2><table><tr><th>מתי</th><th>מה</th></tr><tr><td>בית ספר, בערך 9:30</td><td>כריך עם חביתה מ-2 ביצים, גבינת שמנת, פסטו וירקות</td></tr><tr><td>צהריים, הארוחה העיקרית</td><td>בשר, עוף או דג, ותוספת חמה מירקות</td></tr><tr><td>ערב, אם רעבים</td><td>ארוחה קלה</td></tr><tr><td>21:45</td><td>טלפון נטען מחוץ למיטה</td></tr><tr><td>22:15</td><td>שינה</td></tr></table></section></div>
 
-<div id="shop" hidden><section class="card"><h2>מה צריך לקנות</h2><p class="mute">רשימה אחת: התפריט השבועי, המתכונים שהוספתם ופריטים שכתבתם. מתכון שכבר בתפריט לא נספר פעמיים. מסמנים מה שכבר יש או נקנה, והוא יורד מההודעה לוואטסאפ.</p><div class="addx"><input id="freeIn" type="text" placeholder="פריט נוסף לקנייה" aria-label="פריט נוסף לקנייה"><button class="btn" type="button" id="freeAdd">הוספה</button></div><div id="shopAll"></div></section>
+<div id="shop" hidden><section class="card"><h2>מה צריך לקנות</h2><p class="mute"><b>מסמנים מה שכבר יש או לא צריך, והוא יורד מהרשימה</b> ומההודעה לוואטסאפ. מתחת לכל פריט כתוב למה הוא ברשימה. מה שמגיע מ"לוז" משתנה כשמחליפים שם בחירה.</p><div class="addx"><input id="freeIn" type="text" placeholder="פריט נוסף לקנייה" aria-label="פריט נוסף לקנייה"><button class="btn" type="button" id="freeAdd">הוספה</button></div><div id="shopAll"></div></section>
 <section class="card"><h2>רשימת קנייה לפי מתכון</h2><p class="mute">הכמויות לארוחה אחת ל-5 אנשים (הערכה). פותחים מתכון, מסמנים מה שכבר יש בבית, ולוחצים "להוסיף לרשימה".</p><div id="shopRec"></div></section>
-<section class="card"><h2>רשימה כללית לשבוע</h2><p class="mute">לפי המנות שבחרתם בלשונית "לוז". הכמויות ל-5 והן הערכה. מסמנים מה שכבר בעגלה. ביום ראשון הסימונים מתאפסים.</p><div id="shopWeek"></div></section>
-<section class="card"><p class="mute">מסמנים מה שחסר. הסימון נשאר עד שמבטלים.</p><div id="shopBase"></div></section>
 <section class="card"><p><b>לא קונים או מצמצמים:</b> משקאות דיאט, זירו ומים בטעמים, מיצים, רטבים לסלט עם סוכר, קציצות קנויות עם קמח, שניצל בפירורים, בשר מעובד, חטיפים וממתקים.</p></section></div>
 
 <div id="food" hidden><div class="grid" id="recipes"></div><p class="mute">המתכונים הותאמו להנחיות של טלי (בלי סוכר, קמח ודגנים, מלבד הלחם בכריך). זו לא בדיקה רפואית. זמני ההכנה ומספר המנות הם הערכה, חוץ ממה שכתוב במקור.</p></div>
@@ -83,7 +81,7 @@ let S={},ok=true;
 try{localStorage.setItem('home-test','1');localStorage.removeItem('home-test')}catch(e){ok=false}
 try{S=JSON.parse(localStorage.getItem('home-v1'))||{}}catch(e){}
 S.hist=S.hist||{};if(S.week!==week){S.week=week;S.p={};S.s={};S.got={}}
-S.p=S.p||{};S.s=S.s||{};S.b=S.b||{};S.fav=S.fav||{};S.c=S.c||{};S.x=S.x||{};S.sel=S.sel||{};S.free=S.free||[];S.got=S.got||{};S.inWeek=S.inWeek!==false;S.h=S.hist[today]=S.hist[today]||{};
+S.p=S.p||{};S.s=S.s||{};S.b=S.b||{};S.fav=S.fav||{};S.c=S.c||{};S.x=S.x||{};S.sel=S.sel||{};S.free=S.free||[];S.got=S.got||{};S.pan=S.pan||{};S.inWeek=S.inWeek!==false;S.h=S.hist[today]=S.hist[today]||{};
 const save=()=>{S.hist[today]=S.h;S.t=Date.now();try{const v=JSON.stringify(S);localStorage.setItem('home-v1',v);ok=localStorage.getItem('home-v1')===v}catch(e){ok=false}note()};
 const note=()=>{$('save').textContent=$('status').textContent=!ok?'⚠️ השמירה לא עובדת בדפדפן הזה. פתחו את הקישור ב-Safari או ב-Chrome, לא בגלישה פרטית.':S.t?'✓ נשמר בטלפון הזה: '+new Date(S.t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'עוד לא נשמר כאן כלום.'};
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
@@ -111,35 +109,41 @@ const oneOf=Object.fromEntries(Object.entries(unitOf).filter(x=>x[1]).map(([a,b]
 function amount(q){const m=/^([\d.]+|[¼½¾])(?:-([\d.]+))?\s*(.*)$/.exec(q||'');if(!m)return[0,''];const u=m[3].trim();return[+(m[2]||unfrac[m[1]]||m[1]),u in unitOf?unitOf[u]:u]}
 const DISH={'קציצות הודו':'balls','אמנון בלימון':'tl','אמנון ברוטב':'ts','אורז כרובית':'rice','אורז ברוקולי':'br','פירה כרובית':'mash','אטריות כרוב':'cn','ספגטי קישואים':'zoo','דלעת בתנור':'pk','גולאש':'goulash','שעועית ירוקה':'gbeans','פשטידת ירקות לערבים':'pie','קציצות להקפאה':'freeze'};
 const SLOT={sand:'sand',toast:'eve',yog:'eve',salad:'eve',hal:'eve'};
-function need(){const parts={},put=(side,key,n,v,u)=>{const p=parts[key]||(parts[key]={w:{},r:{},b:{}}),k=n+'|'+u;p[side][k]=(p[side][k]||0)+v};
-if(S.inWeek){weekGroups().forEach(([title,list])=>{const name=title.replace(/ \([^()]*\)$/,''),key=DISH[name]||(RECIPES.find(r=>r.t===name)||{}).id||name;list.forEach(([n,q])=>{put('w',key,n,...amount(q));if(S.s[title+'|'+n])put('b',key,n,...amount(q))})});
-FIXED.forEach(([title,list],g)=>list.forEach(([n,q])=>{const key=['sand','eve','salads'][g];put('w',key,n,...amount(q));if(S.s[title+'|'+n])put('b',key,n,...amount(q))}))}
-RECIPES.filter(r=>S.sel[r.id]).forEach(r=>{const key=SLOT[r.id]||r.id;r.q.forEach(([n,v,u],k)=>{if(!S.s['r|'+r.id+'|'+r.i[k]])put('r',key,n,v,u)});(S.x[r.id]||[]).forEach(x=>{if(!S.s['r|'+r.id+'|'+x])put('r',key,x,0,'')})});
+const FIX=['קבוע: כריכים בבוקר','קבוע: ערב קל ושבת','קבוע: סלטים'];
+function need(){const parts={},why={},put=(side,key,n,v,u,from)=>{const p=parts[key]||(parts[key]={w:{},r:{}}),k=n+'|'+u;p[side][k]=(p[side][k]||0)+v;(why[n]=why[n]||new Set()).add(from)};
+if(S.inWeek){weekGroups().forEach(([title,list])=>{const name=title.replace(/ \([^()]*\)$/,''),key=DISH[name]||(RECIPES.find(r=>r.t===name)||{}).id||name;list.forEach(([n,q])=>put('w',key,n,...amount(q),'תפריט: '+title))});
+FIXED.forEach(([,list],g)=>list.forEach(([n,q])=>put('w',['sand','eve','salads'][g],n,...amount(q),FIX[g])))}
+RECIPES.filter(r=>S.sel[r.id]).forEach(r=>{const key=SLOT[r.id]||r.id,from='מתכון שהוספתם: '+r.t;r.q.forEach(([n,v,u],k)=>{if(!S.s['r|'+r.id+'|'+r.i[k]])put('r',key,n,v,u,from)});(S.x[r.id]||[]).forEach(x=>{if(!S.s['r|'+r.id+'|'+x])put('r',key,x,0,'',from)})});
 const m=new Map(),item=n=>m.get(n)||m.set(n,{}).get(n);
-Object.values(parts).forEach(p=>new Set([...Object.keys(p.w),...Object.keys(p.r)]).forEach(k=>{const[n,u]=k.split('|'),o=item(n);let t=Math.max(p.w[k]||0,p.r[k]||0);if(k in p.b){t-=p.b[k];if(t<=0)return}o[u]=(o[u]||0)+t}));
+Object.values(parts).forEach(p=>new Set([...Object.keys(p.w),...Object.keys(p.r)]).forEach(k=>{const[n,u]=k.split('|'),o=item(n);o[u]=(o[u]||0)+Math.max(p.w[k]||0,p.r[k]||0)}));
 const txt=(n,o)=>{const a=Object.entries(o).filter(([,v])=>v).map(([u,v])=>{v=Math.round(v*100)/100;return(frac[v]||v)+(u?' '+(v<=1?oneOf[u]||u:u):'')});return a.length?n+' - '+a.join(' + '):n};
-return[...[...m].filter(([,o])=>Object.keys(o).length).sort((a,b)=>a[0].localeCompare(b[0],'he')).map(([n,o])=>({k:n,v:o,t:txt(n,o)})),...S.free.map((t,f)=>({k:'f|'+t,v:{},t,f}))]}
-const have=e=>{const g=S.got[e.k];return typeof g==='object'&&Object.entries(e.v).every(([u,v])=>u in g&&v<=g[u])};
+const main=[...m].sort((a,b)=>a[0].localeCompare(b[0],'he')).map(([n,o])=>({k:n,v:o,t:txt(n,o),why:[...why[n]].join(' · ')}));
+const free=S.free.map((t,f)=>({k:'f|'+t,v:{},t,f,why:'הוספתם בעצמכם'}));
+const pantry=BASE.flatMap(([g,l])=>l.filter(n=>!m.has(n)).map(n=>({k:'p|'+n,v:{},t:n,why:g,pan:true})));
+return[...free,...main,...pantry]}
+const have=e=>{if(e.pan)return!!S.pan[e.k];const g=S.got[e.k];return typeof g==='object'&&Object.entries(e.v).every(([u,v])=>u in g&&v<=g[u])};
+const mark=(e,on)=>{const box=e.pan?S.pan:S.got;if(on)box[e.k]=e.pan?true:e.v;else delete box[e.k]};
 function shopAll(){const box=$('shopAll');box.textContent='';const l=need(),sel=RECIPES.filter(r=>S.sel[r.id]);
-const wk=el('label'),wc=el('input');wc.type='checkbox';wc.checked=S.inWeek;wc.onchange=()=>{S.inWeek=wc.checked;save();shopAll()};wk.append(wc,el('b','כולל התפריט השבועי מ"לוז"'));box.append(wk);
+const wk=el('label'),wc=el('input');wc.type='checkbox';wc.checked=S.inWeek;wc.onchange=()=>{S.inWeek=wc.checked;save();shopAll()};wk.append(wc,el('b','כולל התפריט מ"לוז" והקניות הקבועות'));box.append(wk);
 if(sel.length)box.append(el('p','מתכונים ברשימה: '+sel.map(r=>r.t).join(', '),'mute'));
-if(!l.length){box.append(el('p','הרשימה ריקה. מוסיפים מתכון מ"רשימת קנייה לפי מתכון" למטה, או כותבים פריט.','mute'));return}
-l.forEach(e=>{const line=el('div',null,'line'),lb=el('label'),c=el('input');c.type='checkbox';c.checked=have(e);c.onchange=()=>{if(c.checked)S.got[e.k]=e.v;else delete S.got[e.k];save();shopAll()};lb.append(c,el('span',e.t));line.append(lb);
-if(e.f!==undefined){const del=el('button','✕','del');del.type='button';del.setAttribute('aria-label','מחיקת '+e.t);del.onclick=()=>{S.free.splice(e.f,1);delete S.got[e.k];save();shopAll()};line.append(del)}box.append(line)});
-const left=l.filter(e=>!have(e));
+const left0=l.filter(e=>!have(e)),gone=l.filter(have);
+const line=e=>{const d=el('div',null,'line'),lb=el('label'),c=el('input'),tx=el('span'),wrap=el('div');c.type='checkbox';c.setAttribute('aria-label','לא צריך: '+e.t);c.onchange=()=>{mark(e,true);save();shopAll()};tx.append(el('b',e.t),el('small',e.why));lb.append(c,tx);d.append(lb);
+if(e.f!==undefined){const del=el('button','✕','del');del.type='button';del.setAttribute('aria-label','מחיקת '+e.t);del.onclick=()=>{S.free.splice(e.f,1);delete S.got[e.k];save();shopAll()};d.append(del)}return d};
+const main=left0.filter(e=>!e.pan),pan=left0.filter(e=>e.pan);
+box.append(el('h3','לקנות ('+main.length+')'));main.forEach(e=>box.append(line(e)));if(!main.length)box.append(el('p','אין כרגע פריטים.','mute'));
+if(pan.length){box.append(el('h3','מזווה: לסמן מה שיש בבית ('+pan.length+')'));pan.forEach(e=>box.append(line(e)))}
+if(gone.length){const g=el('details',null,'sg');g.open=openSet.has('gone');g.ontoggle=()=>g.open?openSet.add('gone'):openSet.delete('gone');g.append(el('summary','ירדו מהרשימה ('+gone.length+')'));
+gone.forEach(e=>{const d=el('div',null,'line'),b=el('button','להחזיר','btn');b.type='button';b.setAttribute('aria-label','להחזיר: '+e.t);b.onclick=()=>{mark(e,false);save();shopAll()};d.append(el('span',e.t,'mute'),b);g.append(d)});box.append(g)}
+const left=left0;
 if(left.length){const a=el('a','שליחת הרשימה לוואטסאפ','btn wa');a.href='https://wa.me/?text='+encodeURIComponent('רשימת קניות:\n'+left.map(e=>'• '+e.t).join('\n'));a.target='_blank';a.rel='noopener';box.append(a)}
-const clr=el('button','ניקוי כל הרשימה','btn');clr.type='button';clr.onclick=()=>{if(!confirm('לנקות את הרשימה המרוכזת?'))return;S.sel={};S.free=[];S.got={};save();shopRec()};box.append(clr)}
+const clr=el('button','ניקוי כל הרשימה','btn');clr.type='button';clr.onclick=()=>{if(!confirm('לנקות את הרשימה המרוכזת?'))return;S.sel={};S.free=[];S.got={};S.pan={};save();shopRec()};box.append(clr)}
 const addFree=()=>{const i=$('freeIn'),v=i.value.trim();if(!v)return;if(!S.free.includes(v))S.free.push(v);delete S.got['f|'+v];i.value='';save();shopAll()};$('freeAdd').onclick=addFree;$('freeIn').onkeydown=e=>{if(e.key==='Enter')addFree()};
 function weekGroups(){const groups=[],dayName={m:'שני',w:'רביעי',f:'שישי'};
 PICKS.forEach(([day,,cats])=>{cats.forEach(([,cat])=>{const o=pick(day,cat);if(o.length>1)groups.push([o[0].replace(' וקציצות לגיבוי','')+' ('+dayName[day]+')',o.slice(1)])});
 if(day==='w')groups.push(['שעועית ירוקה (רביעי)',[['שעועית ירוקה','2 ק"ג']]],['פשטידת ירקות לערבים (רביעי)',[['פטריות או תרד','1 ק"ג'],['שמנת חמוצה','3'],['ביצים','12']]]);
 if(day==='f')groups.push(['קציצות להקפאה (שישי)',[['הודו טחון','2.5 ק"ג'],['כוסברה','2 צרורות']]])});
 return groups}
-function shop(){$('shopWeek').textContent='';$('shopBase').textContent='';
-const groups=weekGroups();const add=(box,title,list)=>{box.append(el('h3',title));list.forEach(([n,q])=>{const id=title+'|'+n;if(S.s[id]===undefined&&S.s[n])S.s[id]=true;row(box,q?n+' · '+q:n,'s',id,shopAll)})};
-$('shopWeek').append(el('h2','1. למתכונים של השבוע'));groups.forEach(g=>add($('shopWeek'),...g));
-$('shopWeek').append(el('h2','2. תמיד בבית, כל שבוע'));FIXED.forEach(g=>add($('shopWeek'),...g));
-$('shopBase').append(el('h2','3. תמיד בבית, קונים כשנגמר'));BASE.forEach(([g,l])=>{$('shopBase').append(el('h3',g));l.forEach(i=>row($('shopBase'),i,'b'))});shopRec()}
+function shop(){shopRec()}
 const openSet=new Set();
 function recipes(){const box=$('recipes');box.textContent='';[...RECIPES].sort((a,b)=>!!S.fav[b.id]-!!S.fav[a.id]).forEach(r=>{const det=el('details',null,'rc'),sm=el('summary');det.open=openSet.has(r.id);det.ontoggle=()=>det.open?openSet.add(r.id):openSet.delete(r.id);
 if(r.art.startsWith('<svg'))sm.innerHTML=r.art;else sm.append(el('div',r.art,'art'));
