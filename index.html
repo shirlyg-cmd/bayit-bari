@@ -100,7 +100,7 @@ const tagOf=r=>r.src.startsWith('הצעה')?'הצעה שלנו':r.src.startsWith
 function shopRec(){const box=$('shopRec');box.textContent='';const fold=(id,title,cls)=>{const d=el('details',null,cls);d.open=openSet.has(id);d.ontoggle=()=>d.open?openSet.add(id):openSet.delete(id);d.append(el('summary',title));return d};
 [['shop:tali','מתכונים ורעיונות של טלי',r=>!r.src.startsWith('הצעה')],['shop:ours','הצעות שלנו',r=>r.src.startsWith('הצעה')]].forEach(([gid,name,f])=>{const l=RECIPES.filter(f),g=fold(gid,name+' ('+l.length+')','sg');
 l.forEach(r=>{const d=fold('shop:'+r.id,r.t+' · '+tagOf(r),'sr');d.append(el('p','מתאים ל: '+r.srv,'mute'));
-[...r.i.filter(x=>!x.startsWith('הכמויות')),...(S.x[r.id]||[])].forEach(x=>row(d,x,'s','r|'+r.id+'|'+x));g.append(d)});box.append(g)})}
+[...r.i.filter(x=>!x.startsWith('הכמויות')),...(S.x[r.id]||[])].forEach(x=>row(d,x,'s','r|'+r.id+'|'+x));const rs=el('button','איפוס הסימונים של המתכון','btn');rs.type='button';rs.setAttribute('aria-label','איפוס הסימונים: '+r.t);rs.onclick=()=>{Object.keys(S.s).forEach(k=>{if(k.startsWith('r|'+r.id+'|'))delete S.s[k]});save();shopRec()};d.append(rs);g.append(d)});box.append(g)})}
 function shop(){shopRec();$('shopWeek').textContent='';$('shopBase').textContent='';
 const groups=[],dayName={m:'שני',w:'רביעי',f:'שישי'};PICKS.forEach(([day,,cats])=>{cats.forEach(([,cat])=>{const o=pick(day,cat);if(o.length>1)groups.push([o[0].replace(' וקציצות לגיבוי','')+' ('+dayName[day]+')',o.slice(1)])});
 if(day==='w')groups.push(['שעועית ירוקה (רביעי)',[['שעועית ירוקה','2 ק"ג']]],['פשטידת ירקות לערבים (רביעי)',[['פטריות או תרד','1 ק"ג'],['שמנת חמוצה','3'],['ביצים לפשטידה','12']]]);
