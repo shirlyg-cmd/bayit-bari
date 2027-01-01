@@ -178,7 +178,7 @@ if(day==='f')groups.push(['קציצות להקפאה (שישי)',[['הודו ט�
 return groups}
 function shop(){shopRec()}
 const openSet=new Set();
-const BUILD='1.1.2027 20:10';$('ver').textContent='גרסה: '+BUILD;
+const BUILD='1.1.2027 20:20';$('ver').textContent='גרסה: '+BUILD;
 const freshen=async()=>{if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname,{cache:'no-store'})).text(),m=/const BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||sessionStorage.getItem('upd')===m[1])return;sessionStorage.setItem('upd',m[1]);await fetch(location.pathname,{cache:'reload'});location.reload()}catch(e){}};
 freshen();addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
 let foodCat='all';
@@ -213,15 +213,15 @@ loadBought();
 let boughtKey;
 async function unlock(url,key){const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw new Error(url+' '+res.status);const buf=await res.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))}
 async function loadPages(r,box){box.textContent='טוען...';try{const list=JSON.parse(new TextDecoder().decode(await unlock(r.img,boughtKey)));box.textContent='';list.forEach(src=>{const im=el('img',null,'pg');im.src=src;im.alt=r.t;box.append(im)})}catch(e){box.textContent='לא נטען. כדאי לבדוק את החיבור ולפתוח שוב.'}}
-async function loadBought(){try{
-let k=(/[#&]k=([\w-]{43})/.exec(location.hash)||[])[1];
-if(k){try{localStorage.setItem('home-k',k)}catch(e){}}else k=localStorage.getItem('home-k');
-if(!k||bought)return;
-const b64=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),res=await fetch('recipes.bin',{cache:'no-cache'});if(!res.ok)return;
-const buf=await res.arrayBuffer(),key=await crypto.subtle.importKey('raw',b64,'AES-GCM',false,['decrypt']),zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
-const list=JSON.parse(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-boughtKey=key;bought=true;RECIPES.push(...list.sort((a,b)=>b.fit-a.fit));recipes();shopRec();
-}catch(e){console.warn('recipes',e)}}
+async function loadBought(){if(bought)return;
+const fromLink=(/[#&]k=([\w-]{43})/.exec(location.hash)||[])[1];let saved=null;try{saved=localStorage.getItem('home-k')}catch(e){}
+for(const k of [fromLink,saved]){if(!k)continue;try{
+const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const list=JSON.parse(await new Response(new Blob([await unlock('recipes.bin',key)]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+if(bought)return;
+try{localStorage.setItem('home-k',k)}catch(e){}
+boughtKey=key;bought=true;RECIPES.push(...list.sort((a,b)=>b.fit-a.fit));recipes();shopRec();return;
+}catch(e){console.warn('recipes',e)}}}
 addEventListener('hashchange',loadBought);
 }
 </script></body></html>
