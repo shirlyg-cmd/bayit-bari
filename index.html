@@ -111,8 +111,13 @@ const dept=n=>/טונה|מרוסקות|אבקת|פלפל שחור|קמח|טחי�
 const inList=i=>i.src==='week'?!S.off[i.id]:!!(S.on[i.id]||(S.all[i.src]&&!S.off[i.id]));
 const addItem=i=>{S.on[i.id]=true;delete S.off[i.id]},removeItem=i=>{delete S.on[i.id];if(i.src==='week'||S.all[i.src])S.off[i.id]=true};
 const addAll=items=>{S.all[items[0].src]=true;items.forEach(i=>delete S.off[i.id])},removeAll=items=>{delete S.all[items[0].src];items.forEach(i=>{delete S.on[i.id];delete S.off[i.id]})};
+// the plan cooks for more than one meal: scale the whole recipe like its main ingredient
+const factor=(r,list,parts)=>{for(const[n,q]of list){const[v,u]=amount(q),m=r.q.find(x=>x[0]===n&&x[2]===u);if(m&&m[1]&&v/m[1]*parts>1)return v/m[1]}return 2/parts};
+const scale=(v,u,f)=>{if(!v)return 0;const x=v*f,step=u==='ק"ג'?0.25:u==='גרם'?50:u==='ליטר'||u==='כוסות'?0.5:1;return Math.ceil(x/step-1e-9)*step};
 function sources(){const make=(src,id,key,n,v,u,why,side)=>({src,id,key,n,v,u,why,side});
-const week=weekGroups().flatMap(([title,list])=>{const name=title.replace(/ \([^()]*\)$/,''),key=DISH[name]||(RECIPES.find(r=>r.t===name)||{}).id||name;return list.map(([n,q])=>make('week','w|'+title+'|'+n,key,n,...amount(q),title,'w'))});
+const week=weekGroups().flatMap(([title,list,parts])=>{const name=title.replace(/ \([^()]*\)$/,''),key=DISH[name]||(RECIPES.find(r=>r.t===name)||{}).id||name,r=RECIPES.find(x=>x.id===key),one=(n,v,u)=>make('week','w|'+title+'|'+n,key,n,v,u,title,'w');
+if(!r||!r.q)return list.map(([n,q])=>one(n,...amount(q)));
+return[...r.q.map(([n,v,u])=>one(n,scale(v,u,factor(r,list,parts)),u)),...(S.x[r.id]||[]).map(x=>one(x,0,''))]});
 const fix=FIXED.flatMap(([title,list],g)=>list.map(([n,q])=>make('fix','f|'+title+'|'+n,['sand','eve','salads'][g],n,...amount(q),FIX[g],'w')));
 const rec=RECIPES.map(r=>{const src='r:'+r.id,key=SLOT[r.id]||r.id;return{r,items:[...r.q.map(([n,v,u],k)=>make(src,'r|'+r.id+'|'+r.i[k],key,n,v,u,r.t,'r')),...(S.x[r.id]||[]).map(x=>make(src,'r|'+r.id+'|'+x,key,x,0,'',r.t,'r'))]}});
 const pan=BASE.flatMap(([g,l])=>l.map(n=>make('pan','p|'+n,'pan',n,0,'','מזווה','r')));
@@ -179,12 +184,12 @@ else{if(S.recent.length){section(box,'cat:recent','לאחרונה',S.recent.leng
 $('tabRec').onclick=()=>{addTab='rec';addView(sources())};$('tabFix').onclick=()=>{addTab='fix';addView(sources())};
 $('freeIn').oninput=()=>addView(sources());$('freeAdd').onclick=()=>addName($('freeIn').value);$('freeIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addName($('freeIn').value)}};
 function weekGroups(){const groups=[],dayName={m:'שני',w:'רביעי',f:'שישי'};
-PICKS.forEach(([day,,cats])=>{cats.forEach(([,cat])=>{const l=pick(day,cat);l.forEach(o=>{if(o.length>1)groups.push([o[0].replace(' וקציצות לגיבוי','')+' ('+dayName[day]+')',o.slice(1).map(([n,q])=>[n,cat==='p'?share(q,l.length):q])])})});
+PICKS.forEach(([day,,cats])=>{cats.forEach(([,cat])=>{const l=pick(day,cat);l.forEach(o=>{if(o.length>1)groups.push([o[0].replace(' וקציצות לגיבוי','')+' ('+dayName[day]+')',o.slice(1).map(([n,q])=>[n,cat==='p'?share(q,l.length):q]),cat==='p'?l.length:1])})});
 });
 return groups}
 function shop(){shopRec()}
 const openSet=new Set();
-const BUILD='1.1.2027 20:13';$('ver').textContent='גרסה: '+BUILD;
+const BUILD='1.1.2027 20:16';$('ver').textContent='גרסה: '+BUILD;
 const freshen=async()=>{if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname,{cache:'no-store'})).text(),m=/const BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||sessionStorage.getItem('upd')===m[1])return;sessionStorage.setItem('upd',m[1]);await fetch(location.pathname,{cache:'reload'});location.reload()}catch(e){}};
 freshen();addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
 let foodCat='all';
